@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -19,7 +21,11 @@ jobs:
       - run: npx @capacitor/assets generate --android
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk kirana-pintar-matematika.apk
       - uses: actions/upload-artifact@v4
         with:
           name: kirana-pintar-matematika-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: kirana-pintar-matematika.apk
+      - run: gh release create v${{ github.run_number }} kirana-pintar-matematika.apk --title "Kirana Pintar Matematika v${{ github.run_number }}" --notes "APK versi debug"
+        env:
+          GH_TOKEN: ${{ github.token }}
