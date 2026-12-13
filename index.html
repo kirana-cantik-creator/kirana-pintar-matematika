@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kirana Pintar Matematika</title>
+<meta name="claude:search" content="Aplikasi belajar matematika untuk SD, SMP, dan SMA. Berisi materi, latihan soal acak, game berhitung cepat 60 detik, kumpulan rumus yang bisa dicari, serta level, poin, dan lencana. Tampilan bersih dan sederhana seperti aplikasi kuis belajar.">
+<style>
+:root{--bg:#fafaf7;--ink:#1d2433;--mut:#6b7285;--line:#e4e4de;--ac:#2f4bdb;--acl:#e8ecff;--ok:#1f9d6b;--no:#d6453d;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+header{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+header h1{font-size:17px;margin:0;font-weight:750;letter-spacing:-.01em}
+header span{font-size:13px;color:var(--mut)}
+main{flex:1;overflow-y:auto;padding:16px 18px 24px;max-width:640px;width:100%;margin:0 auto}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;border:0;background:none;padding:10px 0 9px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}
+nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:2px}
+nav button.on{color:var(--ac);font-weight:650}
+h2{font-size:22px;margin:4px 0 12px;letter-spacing:-.015em}
+h3{font-size:16px;margin:0 0 4px}
+p{line-height:1.55;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.row .ic{width:40px;height:40px;border-radius:8px;background:var(--acl);display:grid;place-items:center;font-size:19px;flex:none}
+.row small{color:var(--mut)}
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}
+.btn.g{background:var(--acl);color:var(--ac)}
+.btn:focus-visible,.chip:focus-visible,nav button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.q{font-size:30px;font-weight:750;text-align:center;margin:22px 0;letter-spacing:-.02em;line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{padding:16px;font:inherit;font-size:20px;font-weight:650;background:var(--card);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opts button.ok{background:#e3f6ee;border-color:var(--ok)}
+.opts button.no{background:#fde8e6;border-color:var(--no)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ac)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.big{font-size:46px;font-weight:800;text-align:center;margin:14px 0 2px;letter-spacing:-.03em}
+.mat{background:var(--acl);border-radius:8px;padding:2px 12px;margin:8px 0;font-size:15px}
+.f{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.f:last-child{border:0}.f code{font-weight:650;text-align:right;font-family:inherit}
+input[type=search]{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:12px;background:var(--card)}
+.bd{display:flex;gap:12px;align-items:center;padding:8px 0}.bd.lock{opacity:.35;filter:grayscale(1)}.bd span{font-size:26px}
+.c{text-align:center}
+a.btn{display:inline-block;text-decoration:none}.tip{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.tip:last-child{border:0}.tip span{font-size:22px;flex:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--ink:#e8eaf0;--mut:#9aa1b5;--line:#2c3140;--ac:#7f95ff;--acl:#232a45;--ok:#3ec790;--no:#ff7a70;--card:#1c202b;color-scheme:dark}:root:not([data-theme="light"]) .opts button.ok{background:#173a2d}:root:not([data-theme="light"]) .opts button.no{background:#41201d}:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .chip.on{color:#10131c}}:root[data-theme="dark"]{--bg:#14171f;--ink:#e8eaf0;--mut:#9aa1b5;--line:#2c3140;--ac:#7f95ff;--acl:#232a45;--ok:#3ec790;--no:#ff7a70;--card:#1c202b;color-scheme:dark}:root[data-theme="dark"] .opts button.ok{background:#173a2d}:root[data-theme="dark"] .opts button.no{background:#41201d}:root[data-theme="dark"] .btn,:root[data-theme="dark"] .chip.on{color:#10131c}
+</style></head><body>
+<header><h1>Kirana Pintar Matematika</h1><span><span id="lv"></span><button id="sn" aria-label="Suara" style="border:0;background:none;font-size:18px;cursor:pointer;padding:0 0 0 8px" onclick="S.mute=!S.mute;save();$('#sn').textContent=S.mute?'🔇':'🔊';beep(true)">🔊</button></span></header>
+<main id="v"></main>
+<nav id="nv"></nav>
+<script>
+const $=s=>document.querySelector(s),r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+let S={pts:0,st:{},bd:[],best:0,mx:0,run:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('kpm')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kpm',JSON.stringify(S))}catch(e){}};
+let tm=null;
+const G={
+tambah:()=>{const a=r(10,99),b=r(10,99);return[`${a} + ${b}`,a+b]},
+kurang:()=>{const a=r(30,99),b=r(5,a-1);return[`${a} − ${b}`,a-b]},
+kali:()=>{const a=r(2,12),b=r(2,12);return[`${a} × ${b}`,a*b]},
+bagi:()=>{const b=r(2,12),c=r(2,12);return[`${b*c} ÷ ${b}`,c]},
+persen:()=>{const p=[10,20,25,50][r(0,3)],n=r(1,10)*20;return[`${p}% dari ${n}`,p*n/100]},
+luas:()=>{const p=r(3,15),l=r(2,12);return Math.random()<.5?[`Luas persegi panjang\np = ${p}, l = ${l}`,p*l]:[`Keliling persegi panjang\np = ${p}, l = ${l}`,2*(p+l)]},
+linear:()=>{const x=r(1,12),a=r(2,9),b=r(1,20);return[`${a}x + ${b} = ${a*x+b}\nx = ?`,x]},
+pangkat:()=>{const n=r(2,15);return Math.random()<.5?[`√${n*n}`,n]:[`${n}²`,n*n]},
+kuadrat:()=>{const p=r(1,9),q=r(1,9);return[`Jumlah akar\nx² − ${p+q}x + ${p*q} = 0`,p+q]},
+turunan:()=>{const a=r(2,6),n=r(2,5);return[`f(x) = ${a}x${'⁰¹²³⁴⁵'[n]}\nf′(2) = ?`,a*n*2**(n-1)]}};
+const T=[
+{id:'op',lv:'SD',ic:'➕',t:'Operasi hitung',g:['tambah','kurang','kali','bagi'],m:`<p>Empat operasi dasar: tambah, kurang, kali, bagi.</p><div class="mat"><p><b>Urutan:</b> kurung → kali/bagi → tambah/kurang.</p></div><p>Contoh: 2 + 3 × 4 = 2 + 12 = 14.</p><p>Perkalian adalah penjumlahan berulang: 4 × 3 = 4 + 4 + 4. Pembagian adalah kebalikan perkalian: 12 ÷ 3 = 4 karena 3 × 4 = 12.</p>`},
+{id:'pr',lv:'SD',ic:'％',t:'Persen',g:['persen'],m:`<p>Persen berarti "per seratus".</p><div class="mat"><p>p% dari n = p/100 × n</p></div><p>Contoh: 25% dari 80 = 25/100 × 80 = 20.</p><p>Tips cepat: 10% = bagi 10, 50% = bagi 2, 25% = bagi 4.</p>`},
+{id:'bd',lv:'SD',ic:'▭',t:'Luas & keliling',g:['luas'],m:`<p>Keliling adalah panjang sisi luar. Luas adalah besar daerah di dalamnya.</p><div class="mat"><p>Luas persegi panjang = p × l<br>Keliling = 2 × (p + l)</p></div><p>Contoh: p = 8, l = 5 → luas 40, keliling 26.</p>`},
+{id:'ln',lv:'SMP',ic:'x',t:'Persamaan linear',g:['linear'],m:`<p>Cari nilai x dengan menjaga kedua ruas tetap seimbang.</p><div class="mat"><p>3x + 4 = 19<br>3x = 15 (kurangi 4 di kedua ruas)<br>x = 5 (bagi 3 di kedua ruas)</p></div>`},
+{id:'pk',lv:'SMP',ic:'x²',t:'Pangkat & akar',g:['pangkat'],m:`<p>Pangkat adalah perkalian berulang, akar adalah kebalikannya.</p><div class="mat"><p>aⁿ = a × a × … (n kali)<br>√(n²) = n</p></div><p>Contoh: 7² = 49, jadi √49 = 7. Bilangan kuadrat: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.</p>`},
+{id:'kd',lv:'SMA',ic:'∑',t:'Persamaan kuadrat',g:['kuadrat'],m:`<p>Bentuk umum ax² + bx + c = 0 dengan akar x₁ dan x₂.</p><div class="mat"><p>x₁ + x₂ = −b/a<br>x₁ · x₂ = c/a<br>D = b² − 4ac</p></div><p>Contoh: x² − 7x + 12 = 0 punya akar 3 dan 4, jumlahnya 7.</p>`},
+{id:'tr',lv:'SMA',ic:'f′',t:'Turunan',g:['turunan'],m:`<p>Turunan menyatakan laju perubahan fungsi.</p><div class="mat"><p>f(x) = axⁿ → f′(x) = a·n·xⁿ⁻¹</p></div><p>Contoh: f(x) = 3x⁴ → f′(x) = 12x³. Di x = 2: 12 × 8 = 96.</p>`}];
+const F=[['Bangun datar','Luas persegi','s × s'],['Bangun datar','Luas persegi panjang','p × l'],['Bangun datar','Luas segitiga','½ × a × t'],['Bangun datar','Luas lingkaran','π × r²'],['Bangun datar','Keliling lingkaran','2 × π × r'],['Bangun datar','Luas trapesium','½ × (a+b) × t'],['Bangun ruang','Volume kubus','s³'],['Bangun ruang','Volume balok','p × l × t'],['Bangun ruang','Volume tabung','π × r² × t'],['Bangun ruang','Volume kerucut','⅓ × π × r² × t'],['Bangun ruang','Volume bola','4/3 × π × r³'],['Bangun ruang','Luas permukaan bola','4 × π × r²'],['Aljabar','Kuadrat jumlah','(a+b)² = a² + 2ab + b²'],['Aljabar','Selisih kuadrat','a² − b² = (a+b)(a−b)'],['Aljabar','Rumus abc','x = (−b ± √(b²−4ac)) / 2a'],['Aljabar','Diskriminan','D = b² − 4ac'],['Geometri','Pythagoras','a² + b² = c²'],['Geometri','Jumlah sudut segi-n','(n − 2) × 180°'],['Barisan','Suku ke-n aritmetika','Uₙ = a + (n−1)b'],['Barisan','Jumlah n suku aritmetika','Sₙ = n/2 × (2a + (n−1)b)'],['Barisan','Suku ke-n geometri','Uₙ = a × rⁿ⁻¹'],['Trigonometri','Sinus, cosinus, tangen','sin = de/mi, cos = sa/mi, tan = de/sa'],['Trigonometri','Identitas dasar','sin²x + cos²x = 1'],['Statistika','Rata-rata','jumlah data ÷ banyak data'],['Kalkulus','Turunan axⁿ','a·n·xⁿ⁻¹'],['Logaritma','Sifat dasar','log(ab) = log a + log b']];
+const BD=[['🌱','Langkah pertama','Jawab 1 soal',()=>tot()>=1],['⭐','50 poin','Kumpulkan 50 poin',()=>S.pts>=50],['🏅','100 poin','Kumpulkan 100 poin',()=>S.pts>=100],['🔥','Beruntun 10','10 jawaban benar berturut-turut',()=>S.mx>=10],['⚡','Jago kilat','Skor game 15 atau lebih',()=>S.best>=15],['🎓','Penjelajah','Latihan di 4 topik berbeda',()=>Object.keys(S.st).length>=4]];
+const tot=()=>Object.values(S.st).reduce((a,x)=>a+x[1],0);
+const lvl=()=>Math.floor(S.pts/100)+1;
+let AC;
+function beep(ok){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.currentTime;(ok?[[660,0],[880,.11],[1175,.22]]:[[240,0],[170,.15]]).forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,n+d);g.gain.exponentialRampToValueAtTime(ok?.2:.12,n+d+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d+.2);o.connect(g);g.connect(AC.destination);o.start(n+d);o.stop(n+d+.22)})}catch(e){}}
+const contact=()=>`<div class="card"><h3>Kritik dan saran</h3><p>Kirana versi 01. Kirim kritik dan saran ke pembuat lewat WhatsApp:</p><p><b>0856-0498-7866</b></p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/6285604987866?text=${encodeURIComponent('Halo, saya mau memberi kritik dan saran untuk Kirana Pintar Matematika versi 01: ')}">Kirim lewat WhatsApp</a></div>`;
+function tips(){const L=[['⏱️','Sedikit tapi setiap hari','Berlatih 15 menit tiap hari jauh lebih ampuh daripada 3 jam sekali seminggu.'],['🧠','Pahami alasannya, bukan menghafal','Setiap rumus ada asal-usulnya. Biasakan bertanya kenapa rumus itu bisa begitu.'],['✖️','Kuasai dasar dulu','Hafalkan perkalian 1 sampai 12 dan bilangan kuadrat sampai 15. Ini mempercepat hampir semua soal.'],['✍️','Tulis langkah pengerjaan','Jangan hitung di kepala saja. Menulis runtut membuat kesalahan mudah ditemukan.'],['🔁','Belajar dari jawaban yang salah','Catat soal yang salah, lalu ulangi besok. Soal yang salah adalah bahan belajar terbaik.'],['💪','Berjuang sebelum melihat pembahasan','Coba sendiri 5 sampai 10 menit. Otak belajar paling banyak saat sedang berusaha.'],['📈','Naik bertahap','Mulai dari soal mudah sampai lancar, lalu naik ke yang lebih sulit.'],['🗣️','Jelaskan ke orang lain','Mengajari teman atau adik adalah cara cepat untuk tahu apakah kamu benar-benar paham.'],['🛒','Hubungkan dengan kehidupan nyata','Hitung diskon saat belanja, ukur ruangan, atau bagi kue. Matematika ada di mana-mana.'],['😴','Istirahat cukup','Tidur yang cukup dan jeda singkat tiap 25 menit belajar membuat ingatan lebih kuat.'],['🌟','Jangan takut salah','Salah itu bagian dari proses. Yang penting terus mencoba.']];
+ $('#v').innerHTML=`<button class="chip" onclick="go('b')">‹ Kembali</button><h2 style="margin-top:14px">Tips jadi pintar matematika</h2><div class="card">${L.map(x=>`<div class="tip"><span>${x[0]}</span><div><b>${x[1]}</b><br><small>${x[2]}</small></div></div>`).join('')}</div>`+contact()}
+const tabs=[['b','📖','Belajar'],['l','✏️','Latihan'],['g','⚡','Game'],['f','∑','Rumus'],['p','🏆','Progres']];
+function nav(t){clearInterval(tm);$('#nv').innerHTML=tabs.map(x=>`<button class="${x[0]==t?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');$('#lv').textContent=`Level ${lvl()} · ${S.pts} poin`.replace(' · ',' – ');$('#sn').textContent=S.mute?'🔇':'🔊';$('#v').scrollTop=0}
+function go(t,a){nav(t);({b:belajar,l:latihan,g:game,f:rumus,p:progres})[t](a)}
+let flt='Semua';
+function belajar(id){if(id=='tips')return tips();
+ if(id){const t=T.find(x=>x.id==id);$('#v').innerHTML=`<button class="chip" onclick="go('b')">‹ Kembali</button><h2 style="margin-top:14px">${t.t}</h2><small>Tingkat ${t.lv}</small>${t.m}<p><button class="btn" onclick="quiz('${t.id}')">Latihan soal topik ini</button></p>`;return}
+ const L=['Semua','SD','SMP','SMA'];
+ $('#v').innerHTML=`<h2>Pilih materi</h2><div class="card row" onclick="go('b','tips')"><div class="ic">💡</div><div><h3>Tips jadi pintar matematika</h3><small>Kebiasaan belajar yang terbukti membantu</small></div></div><div class="chips">${L.map(l=>`<button class="chip ${l==flt?'on':''}" onclick="flt='${l}';go('b')">${l}</button>`).join('')}</div>`+T.filter(t=>flt=='Semua'||t.lv==flt).map(t=>`<div class="card row" onclick="go('b','${t.id}')"><div class="ic">${t.ic}</div><div><h3>${t.t}</h3><small>Tingkat ${t.lv}</small></div></div>`).join('')}
+function latihan(){
+ $('#v').innerHTML=`<h2>Latihan soal</h2><p>Pilih topik. Setiap sesi berisi 5 soal.</p>`+T.map(t=>{const s=S.st[t.id];return`<div class="card row" onclick="quiz('${t.id}')"><div class="ic">${t.ic}</div><div><h3>${t.t}</h3><small>${t.lv}${s?` – benar ${s[0]} dari ${s[1]}`:''}</small></div></div>`}).join('')}
+function opts(a){const s=new Set([a]);while(s.size<4){const v=a+r(1,10)*(Math.random()<.5?-1:1);if(v>=0||a<0)s.add(v)}return[...s].sort(()=>Math.random()-.5)}
+function ask(keys,id,done,wait){
+ const k=keys[r(0,keys.length-1)],[q,a]=G[k](),o=opts(a);
+ $('#qa').innerHTML=`<div class="q">${q.replace(/\n/g,'<br>')}</div><div class="opts">${o.map(v=>`<button>${v}</button>`).join('')}</div>`;
+ document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.textContent==a)x.classList.add('ok')});
+  const ok=+b.textContent==a;if(!ok)b.classList.add('no');beep(ok);
+  const s=S.st[id]||[0,0];s[1]++;if(ok){s[0]++;S.pts+=10;S.run++;S.mx=Math.max(S.mx,S.run)}else S.run=0;S.st[id]=s;save();
+  setTimeout(()=>done(ok),wait)})}
+function quiz(id){
+ clearInterval(tm);nav('l');const t=T.find(x=>x.id==id);let i=0,c=0;
+ $('#v').innerHTML=`<div class="top"><span>${t.t}</span><span id="n"></span></div><div class="bar"><i id="pb"></i></div><div id="qa"></div>`;
+ const next=()=>{if(i>=5)return fin();$('#n').textContent=`Soal ${i+1} dari 5`;$('#pb').style.width=i*20+'%';ask(t.g,id,ok=>{i++;if(ok)c++;next()},1100)};
+ const fin=()=>{nav('l');$('#v').innerHTML=`<div class="c"><div class="big">${c}/5</div><p>${c==5?'Sempurna!':c>=3?'Bagus, terus berlatih.':'Ulangi materinya lalu coba lagi.'}</p><p>+${c*10} poin</p><p><button class="btn" onclick="quiz('${id}')">Main lagi</button> <button class="btn g" onclick="go('b','${id}')">Lihat materi</button></p></div>`};next()}
+function game(){
+ $('#v').innerHTML=`<h2>Game berhitung cepat</h2><p>Jawab sebanyak mungkin dalam 60 detik. Pilih tingkat soal:</p><p>Rekor terbaikmu: <b>${S.best}</b></p><div class="chips"><button class="btn" onclick="play(['tambah','kurang'])">Mudah</button><button class="btn" onclick="play(['tambah','kurang','kali','bagi'])">Sedang</button><button class="btn" onclick="play(['kali','bagi','persen','linear','pangkat'])">Sulit</button></div>`}
+function play(keys){
+ nav('g');let sc=0,left=60;
+ $('#v').innerHTML=`<div class="top"><span>Skor: <b id="sc">0</b></span><span>Sisa waktu: <b id="tt">60</b> detik</span></div><div class="bar"><i id="pb" style="width:100%"></i></div><div id="qa"></div>`;
+ const next=()=>ask(keys,'game',ok=>{if(ok){sc++;$('#sc').textContent=sc}if(left>0)next()},350);
+ tm=setInterval(()=>{left--;$('#tt').textContent=left;$('#pb').style.width=left/.6+'%';if(left<=0){clearInterval(tm);const nb=sc>S.best;if(nb)S.best=sc;save();nav('g');$('#v').innerHTML=`<div class="c"><div class="big">${sc}</div><p>jawaban benar${nb?' – rekor baru!':''}</p><p><button class="btn" onclick="go('g')">Main lagi</button></p></div>`}},1000);next()}
+function rumus(){
+ $('#v').innerHTML=`<h2>Kumpulan rumus</h2><input type="search" id="s" placeholder="Cari rumus, misalnya luas atau volume"><div id="fl"></div>`;
+ const draw=()=>{const q=$('#s').value.toLowerCase(),g={};F.filter(x=>x.join(' ').toLowerCase().includes(q)).forEach(x=>(g[x[0]]=g[x[0]]||[]).push(x));
+  $('#fl').innerHTML=Object.keys(g).map(k=>`<div class="card"><h3>${k}</h3>${g[k].map(x=>`<div class="f"><span>${x[1]}</span><code>${x[2]}</code></div>`).join('')}</div>`).join('')||'<p>Tidak ada rumus yang cocok. Coba kata kunci lain.</p>'};
+ $('#s').oninput=draw;draw()}
+let rs=0;
+function progres(){
+ const n=S.pts%100;
+ $('#v').innerHTML=`<h2>Progres belajar</h2><div class="card"><b>Level ${lvl()}</b> – ${S.pts} poin<div class="bar"><i style="width:${n}%"></i></div><small>${100-n} poin lagi menuju level ${lvl()+1}</small></div>
+ <div class="card"><h3>Ketepatan per topik</h3>${T.map(t=>{const s=S.st[t.id]||[0,0],p=s[1]?Math.round(s[0]/s[1]*100):0;return`<p style="margin:10px 0 0">${t.t} <small>${s[1]?p+'% ('+s[0]+'/'+s[1]+')':'belum dicoba'}</small></p><div class="bar"><i style="width:${p}%"></i></div>`}).join('')}</div>
+ <div class="card"><h3>Lencana</h3>${BD.map(b=>`<div class="bd ${b[3]()?'':'lock'}"><span>${b[0]}</span><div><b>${b[1]}</b><br><small>${b[2]}</small></div></div>`).join('')}</div>
+ ${contact()}<p class="c"><button class="chip" id="rs">Hapus semua progres</button></p>`;
+ $('#rs').onclick=()=>{if(rs++){S={pts:0,st:{},bd:[],best:0,mx:0,run:0};save();rs=0;go('p')}else $('#rs').textContent='Ketuk lagi untuk menghapus'}}
+go('b');
+</script></body></html>
